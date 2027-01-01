@@ -1,1 +1,727 @@
-a
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Form Data Undangan Digital — Aksa Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --card: #FFFFFF;
+    --ink: #2B2825;
+    --muted: #6B655D;
+    --sage: #5E7460;
+    --sage-dark: #475A49;
+    --gold: #B89352;
+    --border: #E5DED1;
+    --soft: #FAF8F4;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+  }
+  .hero {
+    text-align: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F1 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 20px 22px;
+    box-shadow: 0 10px 28px rgba(43,40,37,0.06);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(184,147,82,0.35);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .brand-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: rgba(94,116,96,0.10);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(43,40,37,0.03);
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--sage);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 420px) {
+    .row-2 { grid-template-columns: 1fr; }
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3D3833;
+    margin-bottom: 5px;
+  }
+  .req { color: #C2410C; }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    background: #fff;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(94,116,96,0.14);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .bank-box {
+    background: var(--soft);
+    border: 1px dashed #D7CEBF;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .bank-box:last-child { margin-bottom: 0; }
+  .bank-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .note-photo {
+    background: #FFF9EE;
+    border: 1px solid #EAD8B1;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 12.5px;
+    color: #5E4A24;
+    margin-bottom: 16px;
+  }
+  .note-photo strong { color: #433214; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform .08s, background .15s, opacity .15s;
+  }
+  .btn:active { transform: scale(0.99); }
+  .btn-wa {
+    background: #1F8E53;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(31,142,83,0.25);
+    margin-bottom: 10px;
+  }
+  .btn-wa:hover { background: #197945; }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn-sec {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+  .btn-sec:hover { background: var(--soft); }
+  .result-box {
+    display: none;
+    margin-top: 14px;
+    background: #F0F7F2;
+    border: 1px solid #B7DEC5;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 12.5px;
+    color: #1F4E33;
+  }
+  .result-box.show { display: block; }
+  .code-preview {
+    margin-top: 8px;
+    background: #1E2421;
+    color: #DCEFE3;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 10px;
+    border-radius: 10px;
+    max-height: 110px;
+    overflow: auto;
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
+  .optional-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .optional-body { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .hidden { display: none; }
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 18px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    background: #222;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="brand-pill">Aksa Invitation</div>
+    <h1>Form Data Undangan Digital</h1>
+    <p>Silakan lengkapi data pernikahan Anda di bawah ini. Setelah selesai, ketuk <strong>Kirim ke WhatsApp Admin</strong> agar langsung kami proses.</p>
+  </div>
+
+  <form id="orderForm" novalidate>
+    <!-- 1. Pilihan Tema -->
+    <div class="card">
+      <div class="card-title"><span class="step">1</span> Pilihan Tema & Pesanan</div>
+      <div class="field">
+        <label for="noOrder">Nomor Pesanan Shopee / Nama Pemesan</label>
+        <input id="noOrder" type="text" placeholder="Contoh: 261230ABC / Kak Budi">
+      </div>
+      <div class="field">
+        <label for="themeSearch">Cari Tema Cepat (opsional)</label>
+        <input id="themeSearch" type="text" placeholder="Ketik nomor atau nama tema, mis: 037, Sunda, Blue...">
+      </div>
+      <div class="field">
+        <label for="themeId">Tema yang Dipilih <span class="req">*</span></label>
+        <select id="themeId" required></select>
+      </div>
+      <div class="field">
+        <label for="popupId">Animasi Buka Undangan</label>
+        <select id="popupId">
+          <option value="doors">Pintu Belah Dua (Favorit)</option>
+          <option value="curtain">Tirai Naik</option>
+          <option value="envelope">Amplop Pop-Up</option>
+          <option value="modal">Kartu Melayang</option>
+          <option value="iris">Lensa Membuka</option>
+          <option value="zoom">Zoom Fade Blur</option>
+          <option value="diagonal">Belah Diagonal</option>
+          <option value="flip">Lipat 3D</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 2. Mempelai Pria -->
+    <div class="card">
+      <div class="card-title"><span class="step">2</span> Data Mempelai Pria</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="nickPria">Nama Panggilan <span class="req">*</span></label>
+          <input id="nickPria" type="text" placeholder="Contoh: Dimas" required>
+        </div>
+        <div class="field">
+          <label for="igPria">Instagram (opsional)</label>
+          <input id="igPria" type="text" placeholder="@dimaspratama">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fullPria">Nama Lengkap & Gelar <span class="req">*</span></label>
+        <input id="fullPria" type="text" placeholder="Contoh: Dimas Pratama, S.Kom" required>
+      </div>
+      <div class="field">
+        <label for="ortuPria">Keterangan & Nama Orang Tua <span class="req">*</span></label>
+        <input id="ortuPria" type="text" placeholder="Contoh: Putra pertama dari Bpk. Hendra & Ibu Sulastri" required>
+      </div>
+    </div>
+
+    <!-- 3. Mempelai Wanita -->
+    <div class="card">
+      <div class="card-title"><span class="step">3</span> Data Mempelai Wanita</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="nickWanita">Nama Panggilan <span class="req">*</span></label>
+          <input id="nickWanita" type="text" placeholder="Contoh: Siti" required>
+        </div>
+        <div class="field">
+          <label for="igWanita">Instagram (opsional)</label>
+          <input id="igWanita" type="text" placeholder="@sitirahmawati">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fullWanita">Nama Lengkap & Gelar <span class="req">*</span></label>
+        <input id="fullWanita" type="text" placeholder="Contoh: Siti Rahmawati, S.Pd" required>
+      </div>
+      <div class="field">
+        <label for="ortuWanita">Keterangan & Nama Orang Tua <span class="req">*</span></label>
+        <input id="ortuWanita" type="text" placeholder="Contoh: Putri kedua dari Bpk. Ahmad & Ibu Aminah" required>
+      </div>
+    </div>
+
+    <!-- 4. Acara & Lokasi -->
+    <div class="card">
+      <div class="card-title"><span class="step">4</span> Jadwal Acara & Lokasi</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="tglAkad">Tanggal Akad <span class="req">*</span></label>
+          <input id="tglAkad" type="text" placeholder="Sabtu, 26 Desember 2026" required>
+        </div>
+        <div class="field">
+          <label for="jamAkad">Jam Akad <span class="req">*</span></label>
+          <input id="jamAkad" type="text" placeholder="08.00 - 10.00 WIB" required>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="tglResepsi">Tanggal Resepsi</label>
+          <input id="tglResepsi" type="text" placeholder="Sabtu, 26 Desember 2026">
+        </div>
+        <div class="field">
+          <label for="jamResepsi">Jam Resepsi</label>
+          <input id="jamResepsi" type="text" placeholder="11.00 - 14.00 WIB">
+        </div>
+      </div>
+      <div class="field">
+        <label for="targetDate">Tanggal & Jam Mulai (untuk hitung mundur)</label>
+        <input id="targetDate" type="datetime-local">
+      </div>
+      <div class="field">
+        <label for="venue">Nama Tempat / Gedung <span class="req">*</span></label>
+        <input id="venue" type="text" placeholder="Contoh: Gedung Serbaguna Harmoni" required>
+      </div>
+      <div class="field">
+        <label for="alamat">Alamat Lengkap <span class="req">*</span></label>
+        <textarea id="alamat" placeholder="Jl. Merdeka No. 45, Surabaya, Jawa Timur" required></textarea>
+      </div>
+      <div class="field">
+        <label for="mapsUrl">Link Google Maps (opsional)</label>
+        <input id="mapsUrl" type="url" placeholder="https://maps.app.goo.gl/...">
+      </div>
+    </div>
+
+    <!-- 5. Kontak & Musik -->
+    <div class="card">
+      <div class="card-title"><span class="step">5</span> Kontak WhatsApp & Musik</div>
+      <div class="field">
+        <label for="wa">No. WhatsApp Pembeli (untuk RSVP / Konfirmasi) <span class="req">*</span></label>
+        <input id="wa" type="tel" placeholder="Contoh: 081234567890" required>
+        <div class="hint">Akan otomatis diformat menjadi 628... saat dikirim.</div>
+      </div>
+      <div class="field">
+        <label for="songTitle">Judul Lagu Latar (opsional)</label>
+        <input id="songTitle" type="text" placeholder="Contoh: A Thousand Years (Instrumental)">
+      </div>
+      <div class="field">
+        <label for="musicUrl">Link MP3 Lagu (opsional, jika sudah ada)</label>
+        <input id="musicUrl" type="url" placeholder="https://...">
+      </div>
+    </div>
+
+    <!-- 6. Amplop Digital / Kado (opsional) -->
+    <div class="card">
+      <button type="button" class="optional-toggle" onclick="toggleSection('giftBody','giftArrow')">
+        <span style="display:flex;align-items:center;gap:8px;"><span class="step">6</span> Amplop Digital / Kado (Opsional)</span>
+        <span id="giftArrow" style="font-size:12px;color:var(--muted);">Tampilkan ▾</span>
+      </button>
+      <div id="giftBody" class="optional-body hidden">
+        <div class="bank-box">
+          <div class="bank-label">Rekening / E-Wallet 1</div>
+          <div class="row-2">
+            <div class="field"><input id="bank1" type="text" placeholder="Bank (mis: BCA)"></div>
+            <div class="field"><input id="rek1" type="text" placeholder="No. Rekening"></div>
+          </div>
+          <div class="field"><input id="an1" type="text" placeholder="Atas Nama (a.n. ...)"></div>
+        </div>
+        <div class="bank-box">
+          <div class="bank-label">Rekening / E-Wallet 2</div>
+          <div class="row-2">
+            <div class="field"><input id="bank2" type="text" placeholder="Bank (mis: Mandiri)"></div>
+            <div class="field"><input id="rek2" type="text" placeholder="No. Rekening"></div>
+          </div>
+          <div class="field"><input id="an2" type="text" placeholder="Atas Nama (a.n. ...)"></div>
+        </div>
+        <div class="bank-box">
+          <div class="bank-label">Rekening / E-Wallet 3</div>
+          <div class="row-2">
+            <div class="field"><input id="bank3" type="text" placeholder="E-Wallet (mis: DANA)"></div>
+            <div class="field"><input id="rek3" type="text" placeholder="No. Rekening / HP"></div>
+          </div>
+          <div class="field"><input id="an3" type="text" placeholder="Atas Nama (a.n. ...)"></div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="giftAddr">Alamat Kirim Kado (opsional)</label>
+          <textarea id="giftAddr" placeholder="Kosongkan jika tidak menampilkan alamat kado"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Catatan Tambahan -->
+    <div class="card">
+      <button type="button" class="optional-toggle" onclick="toggleSection('extraBody','extraArrow')">
+        <span style="display:flex;align-items:center;gap:8px;"><span class="step">7</span> Turut Mengundang & Catatan (Opsional)</span>
+        <span id="extraArrow" style="font-size:12px;color:var(--muted);">Tampilkan ▾</span>
+      </button>
+      <div id="extraBody" class="optional-body hidden">
+        <div class="field">
+          <label for="turut">Turut Mengundang (1 nama per baris)</label>
+          <textarea id="turut" placeholder="Keluarga Besar Bpk. Hendra&#10;Keluarga Besar Bpk. Ahmad"></textarea>
+        </div>
+        <div class="field">
+          <label for="quote">Kutipan / Doa Pembuka (opsional)</label>
+          <textarea id="quote" placeholder="Kosongkan jika memakai doa default"></textarea>
+        </div>
+        <div class="field">
+          <label for="catatan">Request Khusus untuk Admin</label>
+          <textarea id="catatan" placeholder="Contoh: nama link yang diinginkan: rina-andi"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-photo">
+      <strong>Penting soal Foto:</strong> Setelah menekan tombol kirim di bawah, silakan <strong>lampirkan foto sampul, foto mempelai, & foto galeri</strong> langsung di chat WhatsApp admin (supaya halaman form tetap ringan & cepat dibuka).
+    </div>
+
+    <button type="submit" class="btn btn-wa">Kirim Data ke WhatsApp Admin</button>
+    <div class="btn-grid">
+      <button type="button" class="btn btn-sec" onclick="copyFormatted()">Salin Data Lengkap</button>
+      <button type="button" class="btn btn-sec" onclick="downloadJSON()">Unduh File Data (.json)</button>
+    </div>
+
+    <div id="resultBox" class="result-box">
+      <strong>Data siap dikirim!</strong> Kode di bawah ini sudah ikut tersalin di pesan WhatsApp (bisa juga disalin manual jika WhatsApp tidak terbuka otomatis):
+      <div id="codePreview" class="code-preview"></div>
+    </div>
+  </form>
+
+  <div class="footer">
+    © Aksa Invitation · Form Data Undangan Digital<br>
+    <span style="opacity:.75;">Data yang Anda isi hanya dikirim melalui WhatsApp Anda sendiri.</span>
+  </div>
+</div>
+
+<div id="toast" class="toast">Berhasil disalin!</div>
+
+<script>
+  // ========================================================
+  // GANTI NOMOR WHATSAPP ADMIN DI SINI (awali dengan 628...)
+  // Contoh: const ADMIN_WA = '6287824898282';
+  // ========================================================
+  const ADMIN_WA = '6281234567890';
+
+  const THEMES_LIST = [{"num": "001", "id": "adat_jawa_3d", "name": "Adat Jawa 3D", "cat": "Adat & Nusantara"}, {"num": "002", "id": "moonlight_odyssey", "name": "Moonlight Odyssey", "cat": "Celestial & Vintage"}, {"num": "003", "id": "imperial_obsidian", "name": "Imperial Obsidian Gold", "cat": "Mewah & Glamor"}, {"num": "004", "id": "emerald_palace", "name": "Emerald Palace", "cat": "Mewah & Glamor"}, {"num": "005", "id": "velvet_burgundy", "name": "Velvet Burgundy", "cat": "Mewah & Glamor"}, {"num": "006", "id": "champagne_silk", "name": "Champagne Silk", "cat": "Mewah & Glamor"}, {"num": "007", "id": "sapphire_crown", "name": "Sapphire Crown", "cat": "Mewah & Glamor"}, {"num": "008", "id": "gatsby_gold", "name": "Gatsby Gold", "cat": "Mewah & Glamor"}, {"num": "009", "id": "keraton_solo", "name": "Keraton Solo Heritage", "cat": "Adat & Nusantara"}, {"num": "010", "id": "aurora_borealis", "name": "Aurora Borealis", "cat": "Celestial & Vintage"}, {"num": "011", "id": "rose_quartz_luxe", "name": "Rose Quartz Luxe", "cat": "Mewah & Glamor"}, {"num": "012", "id": "bronze_art_deco", "name": "Bronze Art Deco", "cat": "Mewah & Glamor"}, {"num": "013", "id": "sunda_klasik", "name": "Sunda Klasik", "cat": "Adat & Nusantara"}, {"num": "014", "id": "minang_klasik", "name": "Minang Klasik", "cat": "Adat & Nusantara"}, {"num": "015", "id": "bali_klasik", "name": "Bali Klasik", "cat": "Adat & Nusantara"}, {"num": "016", "id": "betawi_gold", "name": "Betawi Gold", "cat": "Adat & Nusantara"}, {"num": "017", "id": "aceh_royal", "name": "Aceh Royal", "cat": "Adat & Nusantara"}, {"num": "018", "id": "banjar_emerald", "name": "Banjar Emerald", "cat": "Adat & Nusantara"}, {"num": "019", "id": "toraja_heritage", "name": "Toraja Heritage", "cat": "Adat & Nusantara"}, {"num": "020", "id": "dayak_borneo", "name": "Dayak Borneo", "cat": "Adat & Nusantara"}, {"num": "021", "id": "madura_maroon", "name": "Madura Maroon", "cat": "Adat & Nusantara"}, {"num": "022", "id": "sasak_lombok", "name": "Sasak Lombok", "cat": "Adat & Nusantara"}, {"num": "023", "id": "batak_ulos", "name": "Batak Ulos", "cat": "Adat & Nusantara"}, {"num": "024", "id": "lampung_tapis", "name": "Lampung Tapis", "cat": "Adat & Nusantara"}, {"num": "025", "id": "jogja_batik", "name": "Jogja Classic Batik", "cat": "Adat & Nusantara"}, {"num": "026", "id": "minang_songket", "name": "Minang Songket Gold", "cat": "Adat & Nusantara"}, {"num": "027", "id": "bali_ubud", "name": "Bali Ubud Tropical", "cat": "Adat & Nusantara"}, {"num": "028", "id": "sunda_siger", "name": "Sunda Siger Putih", "cat": "Adat & Nusantara"}, {"num": "029", "id": "bugis_maroon", "name": "Bugis Maroon Gold", "cat": "Adat & Nusantara"}, {"num": "030", "id": "melayu_zamrud", "name": "Melayu Zamrud", "cat": "Adat & Nusantara"}, {"num": "031", "id": "palembang_limas", "name": "Palembang Limas", "cat": "Adat & Nusantara"}, {"num": "032", "id": "dusty_blue_classic", "name": "Dusty Blue Classic", "cat": "Floral & Romantis"}, {"num": "033", "id": "dusty_pink_classic", "name": "Dusty Pink Classic", "cat": "Floral & Romantis"}, {"num": "034", "id": "sakura_blossom", "name": "Sakura Blossom", "cat": "Floral & Romantis"}, {"num": "035", "id": "lavender_mist", "name": "Lavender Mist", "cat": "Floral & Romantis"}, {"num": "036", "id": "peach_sunset", "name": "Peach Sunset", "cat": "Floral & Romantis"}, {"num": "037", "id": "lilac_romance", "name": "Lilac Romance", "cat": "Floral & Romantis"}, {"num": "038", "id": "blush_ivory", "name": "Blush Ivory", "cat": "Floral & Romantis"}, {"num": "039", "id": "peony_blush", "name": "Peony Blush", "cat": "Floral & Romantis"}, {"num": "040", "id": "wisteria_dream", "name": "Wisteria Dream", "cat": "Floral & Romantis"}, {"num": "041", "id": "magnolia_cream", "name": "Magnolia Cream", "cat": "Floral & Romantis"}, {"num": "042", "id": "dahlia_dusty_rose", "name": "Dahlia Dusty Rose", "cat": "Floral & Romantis"}, {"num": "043", "id": "tulip_pastel", "name": "Tulip Pastel", "cat": "Floral & Romantis"}, {"num": "044", "id": "camellia_white", "name": "Camellia White", "cat": "Floral & Romantis"}, {"num": "045", "id": "hydrangea_blue", "name": "Hydrangea Blue", "cat": "Floral & Romantis"}, {"num": "046", "id": "lotus_serenity", "name": "Lotus Serenity", "cat": "Floral & Romantis"}, {"num": "047", "id": "sage_garden_classic", "name": "Sage Garden Classic", "cat": "Botanical & Garden"}, {"num": "048", "id": "olive_minimal", "name": "Olive Minimal", "cat": "Botanical & Garden"}, {"num": "049", "id": "forest_pine", "name": "Forest Pine", "cat": "Botanical & Garden"}, {"num": "050", "id": "eucalyptus_mist", "name": "Eucalyptus Mist", "cat": "Botanical & Garden"}, {"num": "051", "id": "olive_grove", "name": "Olive Grove", "cat": "Botanical & Garden"}, {"num": "052", "id": "fern_forest", "name": "Fern Forest", "cat": "Botanical & Garden"}, {"num": "053", "id": "sage_arch", "name": "Sage Arch", "cat": "Botanical & Garden"}, {"num": "054", "id": "meadow_wildflower", "name": "Meadow Wildflower", "cat": "Botanical & Garden"}, {"num": "055", "id": "moss_linen", "name": "Moss & Linen", "cat": "Botanical & Garden"}, {"num": "056", "id": "bamboo_zen", "name": "Bamboo Zen", "cat": "Botanical & Garden"}, {"num": "057", "id": "willow_creek", "name": "Willow Creek", "cat": "Botanical & Garden"}, {"num": "058", "id": "cream_minimal", "name": "Cream Minimal", "cat": "Minimalis Modern"}, {"num": "059", "id": "pure_white", "name": "Pure White", "cat": "Minimalis Modern"}, {"num": "060", "id": "monochrome_dark", "name": "Monochrome Dark", "cat": "Minimalis Modern"}, {"num": "061", "id": "silver_minimal", "name": "Silver Minimal", "cat": "Minimalis Modern"}, {"num": "062", "id": "vogue_mono", "name": "Vogue Monochrome", "cat": "Minimalis Modern"}, {"num": "063", "id": "arch_concrete", "name": "Architectural Concrete", "cat": "Minimalis Modern"}, {"num": "064", "id": "swiss_minimal", "name": "Swiss Minimal", "cat": "Minimalis Modern"}, {"num": "065", "id": "slate_editorial", "name": "Slate Editorial", "cat": "Minimalis Modern"}, {"num": "066", "id": "charcoal_glass", "name": "Charcoal Glass", "cat": "Minimalis Modern"}, {"num": "067", "id": "nordic_paper", "name": "Nordic Paper", "cat": "Minimalis Modern"}, {"num": "068", "id": "terracotta_rustic", "name": "Terracotta Rustic", "cat": "Rustic & Alam"}, {"num": "069", "id": "rustic_wood", "name": "Rustic Wood", "cat": "Rustic & Alam"}, {"num": "070", "id": "mocha_elegant", "name": "Mocha Elegant", "cat": "Rustic & Alam"}, {"num": "071", "id": "warm_sand", "name": "Warm Sand", "cat": "Rustic & Alam"}, {"num": "072", "id": "terracotta_studio", "name": "Terracotta Studio", "cat": "Rustic & Alam"}, {"num": "073", "id": "beach_sand", "name": "Beach Sand", "cat": "Rustic & Alam"}, {"num": "074", "id": "ivory_gold_classic", "name": "Ivory Gold Classic", "cat": "Mewah & Glamor"}, {"num": "075", "id": "black_gold_classic", "name": "Black Gold Classic", "cat": "Mewah & Glamor"}, {"num": "076", "id": "maroon_gold_classic", "name": "Maroon Gold Classic", "cat": "Mewah & Glamor"}, {"num": "077", "id": "emerald_gold_classic", "name": "Emerald Gold Classic", "cat": "Mewah & Glamor"}, {"num": "078", "id": "islamic_green", "name": "Islamic Green", "cat": "Mewah & Glamor"}, {"num": "079", "id": "islamic_white", "name": "Islamic White", "cat": "Mewah & Glamor"}, {"num": "080", "id": "golden_arch", "name": "Golden Arch", "cat": "Mewah & Glamor"}, {"num": "081", "id": "copper_luxe", "name": "Copper Luxe", "cat": "Mewah & Glamor"}, {"num": "082", "id": "rose_gold_glam", "name": "Rose Gold Glam", "cat": "Mewah & Glamor"}, {"num": "083", "id": "pearl_ivory", "name": "Pearl Ivory", "cat": "Mewah & Glamor"}, {"num": "084", "id": "platinum_frost", "name": "Platinum Frost", "cat": "Mewah & Glamor"}, {"num": "085", "id": "navy_gold_classic", "name": "Navy Gold Classic", "cat": "Celestial & Vintage"}, {"num": "086", "id": "midnight_indigo", "name": "Midnight Indigo", "cat": "Celestial & Vintage"}, {"num": "087", "id": "cosmic_violet", "name": "Cosmic Violet", "cat": "Celestial & Vintage"}, {"num": "088", "id": "starry_night", "name": "Starry Night", "cat": "Celestial & Vintage"}, {"num": "089", "id": "starlight_navy", "name": "Starlight Navy", "cat": "Celestial & Vintage"}, {"num": "090", "id": "moonlit_silver", "name": "Moonlit Silver", "cat": "Celestial & Vintage"}, {"num": "091", "id": "ocean_breeze", "name": "Ocean Breeze", "cat": "Celestial & Vintage"}, {"num": "092", "id": "turquoise_lagoon", "name": "Turquoise Lagoon", "cat": "Celestial & Vintage"}, {"num": "093", "id": "vintage_rose", "name": "Vintage Rose", "cat": "Celestial & Vintage"}, {"num": "094", "id": "classic_sepia", "name": "Classic Sepia", "cat": "Celestial & Vintage"}, {"num": "095", "id": "sunset_gold", "name": "Sunset Gold", "cat": "Celestial & Vintage"}, {"num": "096", "id": "sepia_postcard", "name": "Sepia Postcard", "cat": "Celestial & Vintage"}, {"num": "097", "id": "antique_parchment", "name": "Antique Parchment", "cat": "Celestial & Vintage"}, {"num": "098", "id": "santorini_blue", "name": "Santorini Blue", "cat": "Celestial & Vintage"}, {"num": "099", "id": "sunset_amalfi", "name": "Sunset Amalfi", "cat": "Celestial & Vintage"}, {"num": "100", "id": "coral_breeze", "name": "Coral Breeze", "cat": "Celestial & Vintage"}];
+
+  const themeSelect = document.getElementById('themeId');
+  const themeSearch = document.getElementById('themeSearch');
+
+  function renderThemes(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const current = themeSelect.value;
+    themeSelect.innerHTML = '';
+    const groups = {};
+    THEMES_LIST.forEach(t => {
+      const hay = (t.num + ' ' + t.name + ' ' + t.cat).toLowerCase();
+      if (q && !hay.includes(q)) return;
+      if (!groups[t.cat]) groups[t.cat] = [];
+      groups[t.cat].push(t);
+    });
+    const cats = Object.keys(groups);
+    if (!cats.length) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Tema tidak ditemukan';
+      themeSelect.appendChild(opt);
+      return;
+    }
+    cats.forEach(cat => {
+      const og = document.createElement('optgroup');
+      og.label = cat;
+      groups[cat].forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.num + ' · ' + t.name;
+        og.appendChild(opt);
+      });
+      themeSelect.appendChild(og);
+    });
+    if (current && [...themeSelect.options].some(o => o.value === current)) {
+      themeSelect.value = current;
+    }
+  }
+
+  renderThemes();
+  themeSearch.addEventListener('input', e => renderThemes(e.target.value));
+
+  function toggleSection(bodyId, arrowId) {
+    const body = document.getElementById(bodyId);
+    const arrow = document.getElementById(arrowId);
+    const hidden = body.classList.toggle('hidden');
+    arrow.textContent = hidden ? 'Tampilkan ▾' : 'Sembunyikan ▴';
+  }
+
+  function val(id) {
+    return (document.getElementById(id)?.value || '').trim();
+  }
+
+  function formatWA(num) {
+    let d = (num || '').replace(/\D/g, '');
+    if (d.startsWith('0')) d = '62' + d.slice(1);
+    else if (d.startsWith('8')) d = '62' + d;
+    return d;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function collectData() {
+    const tid = val('themeId');
+    const found = THEMES_LIST.find(x => x.id === tid) || { num: '', name: tid, id: tid };
+    const data = {
+      noOrder: val('noOrder'),
+      themeId: found.id,
+      themeLabel: found.num ? (found.num + ' · ' + found.name) : found.name,
+      popupId: val('popupId') || 'doors',
+      nickPria: val('nickPria'),
+      nickWanita: val('nickWanita'),
+      fullPria: val('fullPria'),
+      fullWanita: val('fullWanita'),
+      ortuPria: val('ortuPria'),
+      ortuWanita: val('ortuWanita'),
+      igPria: val('igPria'),
+      igWanita: val('igWanita'),
+      tglAkad: val('tglAkad'),
+      jamAkad: val('jamAkad'),
+      tglResepsi: val('tglResepsi') || val('tglAkad'),
+      jamResepsi: val('jamResepsi'),
+      targetDate: val('targetDate'),
+      venue: val('venue'),
+      alamat: val('alamat'),
+      mapsUrl: val('mapsUrl'),
+      wa: formatWA(val('wa')),
+      songTitle: val('songTitle'),
+      musicUrl: val('musicUrl'),
+      bank1: val('bank1'), rek1: val('rek1'), an1: val('an1'),
+      bank2: val('bank2'), rek2: val('rek2'), an2: val('an2'),
+      bank3: val('bank3'), rek3: val('rek3'), an3: val('an3'),
+      giftAddr: val('giftAddr'),
+      turut: val('turut'),
+      quote: val('quote'),
+      catatan: val('catatan')
+    };
+    return data;
+  }
+
+  function buildMessage(d) {
+    const lines = [
+      'Halo Admin *Aksa Invitation*, berikut data undangan digital saya:',
+      '',
+      d.noOrder ? '• No. Pesanan: ' + d.noOrder : null,
+      '• Tema: *' + d.themeLabel + '*',
+      '• Animasi Buka: ' + d.popupId,
+      '',
+      '*MEMPELAI PRIA*',
+      '• Panggilan: ' + d.nickPria,
+      '• Nama Lengkap: ' + d.fullPria,
+      '• Orang Tua: ' + d.ortuPria,
+      d.igPria ? '• Instagram: ' + d.igPria : null,
+      '',
+      '*MEMPELAI WANITA*',
+      '• Panggilan: ' + d.nickWanita,
+      '• Nama Lengkap: ' + d.fullWanita,
+      '• Orang Tua: ' + d.ortuWanita,
+      d.igWanita ? '• Instagram: ' + d.igWanita : null,
+      '',
+      '*ACARA & LOKASI*',
+      '• Akad: ' + d.tglAkad + ' | ' + d.jamAkad,
+      (d.jamResepsi ? '• Resepsi: ' + d.tglResepsi + ' | ' + d.jamResepsi : null),
+      '• Tempat: ' + d.venue,
+      '• Alamat: ' + d.alamat,
+      d.mapsUrl ? '• Maps: ' + d.mapsUrl : null,
+      '',
+      '*KONTAK & MUSIK*',
+      '• No. WA: ' + d.wa,
+      d.songTitle ? '• Lagu: ' + d.songTitle : null,
+      d.musicUrl ? '• Link MP3: ' + d.musicUrl : null,
+      (d.rek1 || d.rek2 || d.rek3 || d.giftAddr) ? '' : null,
+      (d.rek1 || d.rek2 || d.rek3 || d.giftAddr) ? '*AMPLOP DIGITAL / KADO*' : null,
+      d.rek1 ? '• ' + d.bank1 + ' ' + d.rek1 + ' (' + d.an1 + ')' : null,
+      d.rek2 ? '• ' + d.bank2 + ' ' + d.rek2 + ' (' + d.an2 + ')' : null,
+      d.rek3 ? '• ' + d.bank3 + ' ' + d.rek3 + ' (' + d.an3 + ')' : null,
+      d.giftAddr ? '• Alamat Kado: ' + d.giftAddr : null,
+      d.turut ? '\n*TURUT MENGUNDANG*\n' + d.turut : null,
+      d.quote ? '\n*KUTIPAN*\n' + d.quote : null,
+      d.catatan ? '\n*CATATAN KHUSUS*\n' + d.catatan : null,
+      '',
+      'Foto-foto akan saya kirimkan setelah pesan ini. Terima kasih!',
+      '',
+      'KODE_IMPORT:' + JSON.stringify(d)
+    ];
+    return lines.filter(l => l !== null).join('\n');
+  }
+
+  function validateRequired(d) {
+    const missing = [];
+    if (!d.themeId) missing.push('Tema');
+    if (!d.nickPria || !d.fullPria || !d.ortuPria) missing.push('Data Mempelai Pria');
+    if (!d.nickWanita || !d.fullWanita || !d.ortuWanita) missing.push('Data Mempelai Wanita');
+    if (!d.tglAkad || !d.jamAkad) missing.push('Tanggal/Jam Akad');
+    if (!d.venue || !d.alamat) missing.push('Tempat/Alamat');
+    if (!d.wa) missing.push('No. WhatsApp');
+    if (missing.length) {
+      alert('Mohon lengkapi bagian wajib berikut:\n- ' + missing.join('\n- '));
+      return false;
+    }
+    return true;
+  }
+
+  function showPreview(msg) {
+    document.getElementById('resultBox').classList.add('show');
+    document.getElementById('codePreview').textContent = msg;
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const d = collectData();
+    if (!validateRequired(d)) return;
+    const msg = buildMessage(d);
+    showPreview(msg);
+    const adminNum = ADMIN_WA.replace(/\D/g, '');
+    const waUrl = 'https://wa.me/' + adminNum + '?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+  });
+
+  function copyFormatted() {
+    const d = collectData();
+    if (!validateRequired(d)) return;
+    const msg = buildMessage(d);
+    showPreview(msg);
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast('Data lengkap berhasil disalin!');
+    }).catch(() => {
+      showToast('Silakan salin dari kotak hijau di bawah');
+    });
+  }
+
+  function downloadJSON() {
+    const d = collectData();
+    if (!validateRequired(d)) return;
+    const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    const slug = (d.nickPria + '-' + d.nickWanita).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data-undangan-' + (slug || 'pembeli') + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('File data (.json) diunduh!');
+  }
+</script>
+</body>
+</html>
